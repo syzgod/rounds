@@ -1,0 +1,26 @@
+[build]
+  command = "corepack pnpm install --frozen-lockfile && corepack pnpm --filter api run build && corepack pnpm --filter api run bundle:netlify && corepack pnpm --filter web run build"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  VITE_GRAPHQL_URL = "/graphql"
+
+# One function. `bundle:netlify` bundles the built API into
+# netlify/functions/graphql.mjs, so Netlify only zips that file.
+[functions]
+  directory = "netlify/functions"
+
+[functions.graphql]
+  node_bundler = "none"
+  included_files = ["data/fhir/**"]
+
+[[redirects]]
+  from = "/graphql"
+  to = "/.netlify/functions/graphql"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -10,7 +10,7 @@ paths:
 
 - Relative imports end in `.js`, also in specs. Package subpaths follow the package exports (`'fhir/r4.js'`, `'supertest/types.js'`).
 - Use `import.meta.dirname`; `__dirname` and `require` are not available.
-- One Nest module per feature folder, imported by `AppModule`. Bootstrap (CORS from `WEB_ORIGIN`, `PORT`) stays in `main.ts`.
+- One Nest module per feature folder, imported by `AppModule`. Bootstrap stays out of modules: `create-app.ts` (CORS from `WEB_ORIGIN`), `main.ts` (`PORT`) and `serverless.ts` (Netlify Function).
 - Before you add a library, check for a first-party Nest package (`apps/api/AGENTS.md`).
 
 ## Code-first GraphQL

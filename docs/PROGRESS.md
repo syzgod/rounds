@@ -13,14 +13,22 @@ Kept short. Read this at the start of a session and update it at the end. Milest
   - GitHub Actions CI: peers check, typecheck, lint, unit and e2e tests, build, stale-schema check
   - Playwright keyboard-only demo in German, plus axe scans in light and dark mode
   - a WCAG AA contrast fix found by axe
-- **Live demo:** https://rounds-web-jsyv.onrender.com, from a Render Blueprint (`render.yaml`) in Frankfurt.
+- **Live demo:** https://rounds-demo.netlify.app (Netlify; was on Render, see "Netlify move" below).
 - **Docs:** README with a demo script, PRODUCT.md, AI-WORKFLOW.md.
 
 - **Charts revised:** normal ranges, min/max and date labels on the cards, and a "Details" dialog with labelled axes and a value table (#19, #20).
 
 - **Favicon** (#22). #19–#22 are merged into `main`.
-- **Branching:** work goes into `develop`. Only `main` deploys to Render.
+- **Branching:** work goes into `develop`. Only `main` deploys to Netlify.
 - **Agent setup:** removed unused skills; added `vercel-react-best-practices` and `vercel-composition-patterns`.
+
+## Netlify move
+
+- **Why:** the Render free API slept when idle and the first load took about 30 seconds.
+- **How:** `netlify.toml` builds the API, bundles it with esbuild into the function file (`pnpm --filter api run bundle:netlify`), then builds the web app. The API runs as the Netlify Function `graphql` (`apps/api/src/serverless.ts`, wrapped with `serverless-http`). `/graphql` is rewritten to it. The web app uses `/graphql` on the same origin.
+- **Serverless settings** (set in the function entry, not in the Netlify UI): in-memory GraphQL schema (read-only disk), `FHIR_TIMEOUT_MS=8000` (limit is 10 s), `FHIR_DATA_DIR` from `data/fhir/**` in `included_files`.
+- **Site:** `rounds-demo` on Netlify, production branch `main`.
+- `render.yaml` removed.
 
 ## Start here (next session)
 
