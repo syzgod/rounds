@@ -29,7 +29,7 @@ The users are clinicians doing fast-paced work. Code is for developers; everythi
 ## Workflow
 
 - **Session:** read `docs/PROGRESS.md` at the start. At the end, update it: done, next, bugs, suggestions.
-- **Branches:** branch from `develop`; open PRs into `develop`. Only `main` deploys to Render. A release is a PR `develop` → `main`, made when the user asks; merge it with a merge commit.
+- **Branches:** branch from `develop`; open PRs into `develop`. Only `main` deploys to Netlify. A release is a PR `develop` → `main`, made when the user asks; merge it with a merge commit.
 - **PRs:** small, with 1–3 summary bullets and how you tested. **Done** = CI green on the PR and the milestone's "Done when" in `docs/PLAN.md` holds.
 - **Checks:** locally, run `pnpm typecheck` and the affected tests only. CI runs the full suite: push, then `gh pr checks <n> --watch` until green.
 - **Delegation:** the main chat orchestrates. Give subagents a model per task: `haiku` for mechanical edits, `sonnet` for clear features, `opus` for plans and hard debugging.
