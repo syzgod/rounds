@@ -2,7 +2,14 @@
 
 Kept short. Read this at the start of a session and update it at the end. Milestone details are in [PLAN.md](PLAN.md).
 
-## Last session (2026-11-22)
+## Last session (2026-11-29)
+
+- **Netlify move shipped** (#50, #52; releases #51, #53). Details in "Netlify move".
+- The deploy preview of the release found a bug: Netlify's function stub loaded as CommonJS (`SyntaxError: Unexpected token 'export'`). Fix: the root `package.json` (`"type": "module"`) is in `included_files` (#52).
+- Checked on Netlify: six patients, Amelia's record with High/Low badges, deep link reload, `/graphql` 150–440 ms, no console errors.
+- Cleanup: worktrees `rounds-wt-contrast`, `rounds-wt-ranges` and `rounds-wt-netlify` removed; merged local branches deleted.
+
+## Session 2026-11-22
 
 - **Shipped:**
   - M3 timeline and M4 FHIR source viewer
@@ -28,12 +35,14 @@ Kept short. Read this at the start of a session and update it at the end. Milest
 - **How:** `netlify.toml` builds the API, bundles it with esbuild into the function file (`pnpm --filter api run bundle:netlify`), then builds the web app. The API runs as the Netlify Function `graphql` (`apps/api/src/serverless.ts`, wrapped with `serverless-http`). `/graphql` is rewritten to it. The web app uses `/graphql` on the same origin.
 - **Serverless settings** (set in the function entry, not in the Netlify UI): in-memory GraphQL schema (read-only disk), `FHIR_TIMEOUT_MS=8000` (limit is 10 s), `FHIR_DATA_DIR` from `data/fhir/**` in `included_files`.
 - **Site:** `rounds-demo` on Netlify, production branch `main`.
-- `render.yaml` removed.
+- `render.yaml` removed. Nothing links the Render services any more (the portfolio and both CVs use the Netlify URL).
+- **Deploy previews** build only for PRs into `main`, so the release PR (`develop` → `main`) is the first test on Netlify. Check its preview before you merge it.
 
 ## Start here (next session)
 
 1. **MVP list done**, plus the acknowledge feature. Next ideas: real auth for the audit log, persistence.
-2. **Clean up** the leftover worktrees `D:/Developer/Projects/rounds-wt-contrast` and `rounds-wt-ranges` (both merged and clean).
+2. **Delete the Render services** `rounds-api` and `rounds-web` in the Render dashboard (user task).
+3. **Local clone** is on `feat/web-tab-style` (merged in #48). Switch to `develop` before new work.
 
 ## Next
 
@@ -43,6 +52,7 @@ Kept short. Read this at the start of a session and update it at the end. Milest
 
 - On Windows, stopping a background `pnpm dev` task leaves the API and Vite running on :3000/:5173. A new `pnpm dev` then serves old code (EADDRINUSE). **Workaround:** after stopping, stop the project's processes that still listen on those ports.
 - Agent worktree isolation fails on Windows (`d:` vs `D:`). **Workaround:** manual `git worktree add` to `D:/Developer/Projects/rounds-wt-*`.
+- On Windows, deleting a folder can follow the junctions that pnpm puts in `node_modules`. **Workaround:** before `git worktree remove`, delete each `node_modules` with `cmd /c rmdir /s /q <path>` (it removes junctions without following them). Never link `node_modules` between folders.
 
 ## Fixed
 
@@ -60,6 +70,7 @@ Kept short. Read this at the start of a session and update it at the end. Milest
 - Polish: "Sep" not "Sept"; theme toggle has a text label; dialog close label is translated; header tagline hidden on phones (it overflowed).
 - Error boundaries around the chart strip and the app (#24).
 - A stacked PR merged into its base branch, not `main` (#4). Auto-delete of merged branches is now on.
+- A release PR was merged before its fix reached `develop` (#51 before #52). A follow-up release (#53) shipped the fix. Merge fixes into `develop` first, then the release.
 - The "Visits" wording was replaced by EHR terms after research.
 - The Render setup with `yarn` and hard-coded URLs was replaced by the Blueprint, with `sync: false` cross-service URLs.
 - The Playwright CI hang: plain `node` servers in CI, plus job and step timeouts.
@@ -70,4 +81,4 @@ Kept short. Read this at the start of a session and update it at the end. Milest
 - A long diagnosis list is untested: the fixtures have at most 2 active diagnoses.
 - Have a German clinician sanity-check the terms (Verlauf, Befunde, Erhöht/Erniedrigt, auffällig, Vitalwerte vs. Vitalzeichen, Behandlungsdiagnose).
 - Index resources by subject, or add DataLoader, if the data grows.
-- PR preview deploys on Render. These need the API to accept preview origins for CORS.
+- For Netlify previews of `develop` before a release, enable branch deploys for `develop` in the Netlify UI (same origin, so no CORS change).
