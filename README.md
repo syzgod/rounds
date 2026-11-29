@@ -2,7 +2,7 @@
 
 **Patient history at a glance.** A read-only patient record viewer for clinicians, built on FHIR R4 data. Named after ward rounds: going patient by patient, seeing quickly who needs attention, then checking the details.
 
-**Live demo:** https://rounds-web-jsyv.onrender.com. The data is synthetic, so there's no real patient data. The free API sleeps when idle, so the first load can take about 30 seconds.
+**Live demo:** https://rounds-demo.netlify.app. The data is synthetic, so there's no real patient data.
 
 ![CI](https://github.com/syzgod/rounds/actions/workflows/ci.yml/badge.svg)
 
@@ -68,7 +68,7 @@ FHIR R4 Bundles        FHIR parsed and mapped only in         flat, display-read
   - Recharts draws the trend charts and is lazy-loaded.
   - The German and English text lives in typed dictionaries, so a missing translation fails the typecheck.
 - **Data (`data/fhir`):** six hand-written, Synthea-style FHIR R4 `Bundle`s, one per patient. Each holds a `Patient` plus its `Encounter`, `Condition` and `Observation` resources, linked by `subject`. One patient is deliberately minimal, to exercise empty states.
-- **Deploy:** [`render.yaml`](render.yaml), a Render Blueprint with the API as a Node service and the web app as a static site, both in Frankfurt.
+- **Deploy:** [`netlify.toml`](netlify.toml). Netlify serves the web app as static files and runs the API as one Netlify Function (`/graphql`). Same origin, so no CORS.
 
 ## Docs
 

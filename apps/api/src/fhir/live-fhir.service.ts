@@ -36,7 +36,8 @@ export const DEFAULT_LIVE_PATIENT_IDS = [
 export const FHIR_LIVE_PATIENT_IDS = Symbol('FHIR_LIVE_PATIENT_IDS');
 
 const TTL_MS = 10 * 60 * 1000;
-const TIMEOUT_MS = 15_000;
+/** Request timeout. FHIR_TIMEOUT_MS overrides it (serverless needs less than 10 s). */
+const TIMEOUT_MS = Number(process.env.FHIR_TIMEOUT_MS) || 15_000;
 
 type Cached = { value: Promise<unknown>; expires: number };
 
