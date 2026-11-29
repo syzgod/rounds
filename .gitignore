@@ -42,3 +42,9 @@ test-results/
 
 # Playwright MCP screenshots and traces
 .playwright-mcp/
+
+# Local Netlify folder
+.netlify
+
+# Generated Netlify Function bundle
+netlify/functions/

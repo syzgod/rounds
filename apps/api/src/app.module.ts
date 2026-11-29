@@ -17,7 +17,10 @@ import { TriageModule } from './triage/triage.module.js';
       driver: ApolloDriver,
       // Code-first: the SDL is generated from decorators. Scripts run with
       // cwd = apps/api (pnpm --filter), so this resolves to apps/api/src/schema.gql.
-      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+      // The serverless entry sets GRAPHQL_SCHEMA_IN_MEMORY: its disk is read-only.
+      autoSchemaFile: process.env.GRAPHQL_SCHEMA_IN_MEMORY
+        ? true
+        : join(process.cwd(), 'src/schema.gql'),
       sortSchema: true,
     }),
     AcknowledgementsModule,
