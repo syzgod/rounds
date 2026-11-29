@@ -13,7 +13,9 @@
 
 [functions.graphql]
   node_bundler = "none"
-  included_files = ["data/fhir/**"]
+  # package.json ("type": "module") makes Node load the ESM stub that
+  # Netlify generates for the function; without it the stub fails as CommonJS.
+  included_files = ["data/fhir/**", "package.json"]
 
 [[redirects]]
   from = "/graphql"
